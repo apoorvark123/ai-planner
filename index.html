@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner - Personalized Learning Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI Study Planner</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#get-started" class="nav-link">Get Started</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#features" class="nav-link">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#technologies" class="nav-link">Technologies</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#advantages" class="nav-link">Advantages</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#future-scope" class="nav-link">Future Scope</a>
+                </li>
+            </ul>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">Transform Your Learning Journey</h1>
+                <p class="hero-subtitle">AI-powered personalized study plans that adapt to your unique learning style, schedule, and goals</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Get Started Free</button>
+                    <button class="btn btn-secondary">Watch Demo</button>
+                </div>
+            </div>
+            <div class="hero-image fade-in">
+                <div class="hero-graphic">
+                    <i class="fas fa-brain"></i>
+                    <div class="floating-card card-1">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Started Form Section -->
+    <section id="get-started" class="get-started">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Start Your Learning Journey</h2>
+                <p>Tell us about yourself and get your personalized study plan</p>
+            </div>
+            <div class="form-container fade-in">
+                <form id="study-plan-form" class="study-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">Grade/Level *</label>
+                            <select id="grade" name="grade" required>
+                                <option value="">Select your grade</option>
+                                <option value="elementary">Elementary (K-5)</option>
+                                <option value="middle">Middle School (6-8)</option>
+                                <option value="high-school">High School (9-12)</option>
+                                <option value="undergraduate">Undergraduate</option>
+                                <option value="graduate">Graduate</option>
+                                <option value="professional">Professional</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="subjects-section">
+                        <h3>Add Your Subjects</h3>
+                        <div id="subjects-container">
+                            <div class="subject-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="subject-1">Subject *</label>
+                                        <input type="text" id="subject-1" name="subject-1" required placeholder="e.g., Mathematics, Physics, Chemistry">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="difficulty-1">Difficulty Level *</label>
+                                        <select id="difficulty-1" name="difficulty-1" required>
+                                            <option value="">Select difficulty</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                            <option value="expert">Expert</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="goal-1">Learning Goal</label>
+                                        <input type="text" id="goal-1" name="goal-1" placeholder="e.g., Pass exam, Master concepts">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="add-subject" class="btn btn-secondary add-subject-btn">
+                            <i class="fas fa-plus"></i> Add Another Subject
+                        </button>
+                    </div>
+                    
+                    <div class="preferences-section">
+                        <h3>Study Preferences</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="study-time">Daily Study Time (hours)</label>
+                                <select id="study-time" name="study-time">
+                                    <option value="1">1 hour</option>
+                                    <option value="2" selected>2 hours</option>
+                                    <option value="3">3 hours</option>
+                                    <option value="4">4 hours</option>
+                                    <option value="5+">5+ hours</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="study-style">Learning Style</label>
+                                <select id="study-style" name="study-style">
+                                    <option value="visual">Visual</option>
+                                    <option value="auditory">Auditory</option>
+                                    <option value="reading">Reading/Writing</option>
+                                    <option value="kinesthetic">Kinesthetic/Hands-on</option>
+                                    <option value="mixed">Mixed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="deadline">Target Deadline</label>
+                                <input type="date" id="deadline" name="deadline" min="">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Generate My Study Plan</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+                
+                <div id="form-result" class="form-result">
+                    <div class="result-content">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Study Plan Generated!</h3>
+                        <p>Your personalized study plan is ready. We'll email you the details shortly.</p>
+                        <button class="btn btn-primary" onclick="resetForm()">Create Another Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Powerful Features</h2>
+                <p>Everything you need to optimize your learning experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Planning</h3>
+                    <p>Advanced algorithms create personalized study schedules based on your learning style, goals, and availability</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Smart Scheduling</h3>
+                    <p>Intelligent time allocation with spaced repetition and optimal study session timing</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your learning progress with detailed analytics and performance insights</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Resource Recommendations</h3>
+                    <p>Get curated learning resources tailored to your specific topics and preferences</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Reminders</h3>
+                    <p>Never miss a study session with intelligent notifications and deadline alerts</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Responsive</h3>
+                    <p>Access your study plans anywhere with our fully responsive mobile-friendly design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>How It Works</h2>
+                <p>Get started in four simple steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Create Your Profile</h3>
+                        <p>Tell us about your learning goals, current skill level, and study preferences</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Set Your Schedule</h3>
+                        <p>Define your availability and preferred study times for optimal planning</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Generate Your Plan</h3>
+                        <p>Our AI creates a personalized study plan with daily sessions and resource recommendations</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Track Progress</h3>
+                        <p>Follow your plan, track completion, and watch your learning journey unfold</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="technologies">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Cutting-Edge Technologies</h2>
+                <p>Built with the latest tools and frameworks</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card fade-in">
+                    <div class="tech-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3>React & Next.js</h3>
+                    <p>Modern frontend framework for responsive, interactive user interfaces</p>
+                </div>
+                <div class="tech-card fade-in">
+                    <div class="tech-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3>Python & FastAPI</h3>
+                    <p>Powerful backend with AI integration and robust API development</p>
+                </div>
+                <div class="tech-card fade-in">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>PostgreSQL</h3>
+                    <p>Reliable database for secure data storage and management</p>
+                </div>
+                <div class="tech-card fade-in">
+                    <div class="tech-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>OpenAI GPT</h3>
+                    <p>Advanced language models for intelligent content generation</p>
+                </div>
+                <div class="tech-card fade-in">
+                    <div class="tech-icon">
+                        <i class="fab fa-docker"></i>
+                    </div>
+                    <h3>Docker</h3>
+                    <p>Containerized deployment for scalability and reliability</p>
+                </div>
+                <div class="tech-card fade-in">
+                    <div class="tech-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Scalable cloud deployment with automatic scaling and monitoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose AI Study Planner?</h2>
+                <p>Experience the difference intelligent planning makes</p>
+            </div>
+            <div class="advantages-content">
+                <div class="advantages-left fade-in">
+                    <div class="advantage-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Personalized Learning</h3>
+                            <p>Adapts to your unique learning style and pace</p>
+                        </div>
+                    </div>
+                    <div class="advantage-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Time Optimization</h3>
+                            <p>Maximize learning efficiency with smart scheduling</p>
+                        </div>
+                    </div>
+                    <div class="advantage-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Proven Methods</h3>
+                            <p>Based on cognitive science and learning research</p>
+                        </div>
+                    </div>
+                    <div class="advantage-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Continuous Improvement</h3>
+                            <p>AI learns from your progress to optimize future plans</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="advantages-right fade-in">
+                    <div class="stats-card">
+                        <div class="stat">
+                            <h3>95%</h3>
+                            <p>User Satisfaction</p>
+                        </div>
+                        <div class="stat">
+                            <h3>40%</h3>
+                            <p>Faster Learning</p>
+                        </div>
+                        <div class="stat">
+                            <h3>3x</h3>
+                            <p>Better Retention</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Scope Section -->
+    <section id="future-scope" class="future-scope">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Future Scope</h2>
+                <p>Exciting features coming soon</p>
+            </div>
+            <div class="future-grid">
+                <div class="future-card fade-in">
+                    <div class="future-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaborative Learning</h3>
+                    <p>Study groups and peer learning features for collaborative success</p>
+                </div>
+                <div class="future-card fade-in">
+                    <div class="future-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>VR/AR Integration</h3>
+                    <p>Immersive learning experiences with virtual and augmented reality</p>
+                </div>
+                <div class="future-card fade-in">
+                    <div class="future-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>AI Tutor Chat</h3>
+                    <p>24/7 AI-powered tutoring assistance for instant help</p>
+                </div>
+                <div class="future-card fade-in">
+                    <div class="future-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Multi-Language Support</h3>
+                    <p>Global accessibility with support for multiple languages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>AI Study Planner</span>
+                    </div>
+                    <p>Transform your learning journey with AI-powered personalized study plans.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#technologies">Technologies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Study Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
